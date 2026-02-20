@@ -2,7 +2,7 @@ import React from 'react';
 import { useTimer } from "./hooks/useTimer";
 import "./index.css"; // <--- Import your new CSS file here
 
-const INITIAL_TIME = 1;
+const INITIAL_TIME = 90 * 60;
 
 function App() {
   const { time, start, stop, reset } = useTimer(INITIAL_TIME);
@@ -11,6 +11,9 @@ function App() {
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (time / INITIAL_TIME) * circumference;
 
+  const formatTime = (time) => `${time < 10 ? `0${time}` : time}`;  
+
+  const timeString = `${formatTime(Math.floor(time / 60))}:${formatTime(time % 60)}`;
   return (
     <div className="container">
       <div className="timer-wrapper">
@@ -36,7 +39,7 @@ function App() {
             strokeLinecap="round"
           />
         </svg>
-        <h1 className="time-display">{time}</h1>
+        <h1 className="time-display">{timeString}</h1>
       </div>
 
       <button 
